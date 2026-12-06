@@ -8,7 +8,8 @@
     "test": "test"
   },
   "scripts": {
-    "test": "node ./test/*.test.js"
+    "test": "node ./test/*.test.js",
+    "check": "node --test"
   },
   "repository": {
     "type": "git",
@@ -22,6 +23,10 @@
   ],
   "author": "Roberto Montalti",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@11.20.0",
   "bugs": {
     "url": "https://github.com/rhighs/matchjs/issues"
   },
