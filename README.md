@@ -193,3 +193,18 @@ const result = match(
 console.log(result)
 > Rob is 23 years old and has diverse interests: Gaming, Reading, Cooking.
 ```
+
+## Prototype extensions
+
+Importing `@rhighs/matchjs/ext.js` adds a `matchme(...patterns)` method to `Object`, `Array`, `Number` and `String`. It takes the same pattern and expression pairs as `match`. On arrays it runs the matcher for each element and returns nothing; on the other types it returns the matched result.
+
+```js
+import "@rhighs/matchjs/ext.js"
+
+const label = (42).matchme(
+  42, 'answer',
+  null, 'other'
+)
+```
+
+`match` throws if it is given an odd number of arguments, since every pattern needs an expression.
