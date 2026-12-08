@@ -139,12 +139,6 @@ const destructureMatchParams = (...args) => {
   return [pairs, defaultExpr];
 };
 
-/**
- * Allows pattern matching based on the value type or structure.
- * @param {...any} args - Pairs of patterns and expressions for pattern matching.
- * @returns {Function} - Returns a function that takes a value to match patterns on.
- * @throws {Error} - Throws an error if the number of arguments passed to the function is not even.
- */
 const match = (...args) => {
   if (args.length % 2 !== 0)
     throw new Error("[match]: number of arguments must be even");

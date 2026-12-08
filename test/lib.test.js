@@ -2,15 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert";
 import match from "../lib.js";
 
-test("match simple objects and primitves", (_) => {
-  // prettier-ignore
+test("match simple objects and primitives", (_) => {
   let result = match(
     42, 'Pattern 1',
     null, 'default case'
   )(42)
   assert.equal(result, "Pattern 1");
 
-  // prettier-ignore
   result = match(
     Number, 'Pattern 2',
     String, 'Pattern 3',
@@ -18,7 +16,6 @@ test("match simple objects and primitves", (_) => {
   )('Hello')
   assert.equal(result, "Pattern 3");
 
-  // prettier-ignore
   result = match(
     Number, 'Pattern 2',
     'Hello', 'Pattern 3',
@@ -26,7 +23,6 @@ test("match simple objects and primitves", (_) => {
   )('Hello')
   assert.equal(result, "Pattern 3");
 
-  // prettier-ignore
   result = match (
     true,   'Pattern 4',
     false,  'Pattern 5',
@@ -34,7 +30,6 @@ test("match simple objects and primitves", (_) => {
   )(true)
   assert.equal(result, "Pattern 4");
 
-  // prettier-ignore
   result = match(
     {
       type: 'square',
@@ -77,7 +72,6 @@ test("match deeply nested objects", (_) => {
     },
   };
 
-  // prettier-ignore
   let result = match(
     {
       firstName: String,
@@ -98,7 +92,6 @@ test("match deeply nested objects", (_) => {
   )(testObject)
   assert.equal(result, "foo is at y: 12");
 
-  // prettier-ignore
   result = match(
     {
       timeMetrics: {
@@ -139,7 +132,6 @@ test("match deeply nested objects", (_) => {
 test("match simple arrays", (_) => {
   let testObject = [...Array.from({ length: 10 }).map((_, i) => i)];
 
-  // prettier-ignore
   let result = match(
         [
             1, 2, 3
@@ -157,7 +149,6 @@ test("match simple arrays", (_) => {
     )(testObject)
   assert.equal(result, `1 2 3`);
 
-  // prettier-ignore
   result = match(
         [
             1, 2, 3
@@ -192,7 +183,6 @@ test("match complex arrays (with objects and arrays)", (_) => {
     },
   ];
 
-  // prettier-ignore
   let result = match(
     [
         1
@@ -228,7 +218,6 @@ test("match complex arrays (with objects and arrays)", (_) => {
     ],
   ];
 
-  // prettier-ignore
   result = match (
     [
         [
@@ -255,7 +244,6 @@ test("match with condition expressions", (_) => {
     age: 23,
   };
 
-  // prettier-ignore
   let result = match(
     {
       name: String,
@@ -273,7 +261,6 @@ test("match with condition expressions", (_) => {
     age: 20,
   };
 
-  // prettier-ignore
   result = match(
     {
       name: String,
@@ -294,7 +281,6 @@ test("match for edge cases (null, undefined, empty arrays, empty objects)", (_) 
     [undefined, "found undefined"],
   ];
 
-  // prettier-ignore
   for (const [value, expected] of results) {
     const result = match(
       [], _ => 'found []',

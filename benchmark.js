@@ -13,7 +13,6 @@ const simpleObject_benchmark = async () => {
 
   bench
     .add("matchjs", (_) => {
-      // prettier-ignore
       const result = match(
                 {
                     firstName: String,
@@ -105,7 +104,6 @@ const shortArray_benchmark = async () => {
 
   bench
     .add("matchjs", (_) => {
-      // prettier-ignore
       const result = match(
             [{
                 name: undefined,
@@ -185,7 +183,6 @@ const slightlyComplexObject_benchmark = async (_) => {
 
   bench
     .add("matchjs", (_) => {
-      // prettier-ignore
       const result = match(
       {
         age: Number,
@@ -250,7 +247,6 @@ const complexObject_benchmark = async () => {
 
   bench
     .add("matchjs", () => {
-      // prettier-ignore
       const result = match(
         {
           user: {
